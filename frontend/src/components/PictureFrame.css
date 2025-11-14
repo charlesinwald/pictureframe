@@ -1,49 +1,98 @@
 .picture-frame {
   min-height: 100vh;
-  background: #1a1a1a;
+  background: linear-gradient(135deg, var(--dark-bg) 0%, var(--dark-surface) 100%);
   display: flex;
   flex-direction: column;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
-    'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.picture-frame::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 70% 70%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+  pointer-events: none;
 }
 
 .frame-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px;
-  background: rgba(0, 0, 0, 0.7);
-  border-bottom: 2px solid #333;
+  padding: 24px 32px;
+  background: rgba(15, 15, 26, 0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--dark-border);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 10;
+  animation: slideInUp 0.5s ease-out;
 }
 
 .back-button {
-  padding: 10px 20px;
-  background: #667eea;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, var(--primary-gradient-start) 0%, var(--primary-gradient-end) 100%);
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   cursor: pointer;
-  font-size: 14px;
-  font-weight: 500;
-  transition: background 0.3s ease;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all var(--transition-base);
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.back-button::before {
+  content: '←';
+  font-size: 18px;
+  font-weight: bold;
 }
 
 .back-button:hover {
-  background: #5568d3;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(99, 102, 241, 0.4);
+}
+
+.back-button:active {
+  transform: translateY(0);
 }
 
 .folder-title {
   margin: 0;
-  color: white;
-  font-size: 20px;
-  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 24px;
+  font-weight: 700;
   flex: 1;
   text-align: center;
+  letter-spacing: -0.3px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.folder-title::before {
+  content: '📁';
+  font-size: 28px;
 }
 
 .image-counter {
-  color: #999;
-  font-size: 14px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  font-weight: 600;
+  padding: 8px 16px;
+  background: rgba(99, 102, 241, 0.15);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--dark-border);
 }
 
 .frame-content {
@@ -53,21 +102,35 @@
   justify-content: center;
   overflow: hidden;
   position: relative;
+  z-index: 1;
+  padding: 32px 24px;
 }
 
 .status {
-  color: #ccc;
+  color: var(--text-secondary);
   font-size: 18px;
   text-align: center;
+  font-weight: 500;
+  animation: fadeIn 0.5s ease-out;
 }
 
 .error-message {
-  background: #fee;
-  border: 1px solid #fcc;
-  color: #c33;
-  padding: 16px;
-  border-radius: 8px;
+  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+  border: 2px solid var(--error);
+  color: #991b1b;
+  padding: 20px 24px;
+  border-radius: var(--radius-md);
   text-align: center;
+  font-weight: 500;
+  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.25);
+  animation: slideInUp 0.4s ease-out;
+  max-width: 500px;
+}
+
+.error-message::before {
+  content: '⚠️';
+  margin-right: 10px;
+  font-size: 20px;
 }
 
 .image-display {
@@ -78,109 +141,243 @@
   width: 100%;
   height: 100%;
   max-width: 90vw;
-  max-height: calc(100vh - 160px);
+  max-height: calc(100vh - 200px);
+  animation: fadeIn 0.6s ease-out;
 }
 
 .image-display img {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  border-radius: 8px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 16px 64px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  transition: transform var(--transition-slow);
+  animation: scaleIn 0.5s ease-out;
+}
+
+.image-display img:hover {
+  transform: scale(1.02);
 }
 
 .image-info {
-  color: #999;
-  font-size: 14px;
-  margin-top: 16px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  font-weight: 500;
+  margin-top: 20px;
   text-align: center;
   word-break: break-word;
   max-width: 90vw;
+  padding: 12px 20px;
+  background: rgba(26, 26, 46, 0.6);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--dark-border);
 }
 
 .frame-controls {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 20px;
-  background: rgba(0, 0, 0, 0.7);
-  border-top: 2px solid #333;
+  gap: 20px;
+  padding: 28px 32px;
+  background: rgba(15, 15, 26, 0.95);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--dark-border);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.2);
   align-items: center;
+  position: relative;
+  z-index: 10;
 }
 
 .playback-controls {
   display: flex;
-  gap: 12px;
+  gap: 16px;
+  animation: fadeIn 0.6s ease-out 0.2s backwards;
 }
 
 .control-button {
-  padding: 10px 16px;
-  background: #667eea;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, var(--primary-gradient-start) 0%, var(--primary-gradient-end) 100%);
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   cursor: pointer;
-  font-size: 16px;
-  transition: background 0.3s ease;
-  min-width: 44px;
+  font-size: 20px;
+  transition: all var(--transition-base);
+  min-width: 56px;
+  min-height: 56px;
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.control-button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.5s, height 0.5s;
+}
+
+.control-button:hover::after {
+  width: 200px;
+  height: 200px;
 }
 
 .control-button:hover {
-  background: #5568d3;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 24px rgba(99, 102, 241, 0.5);
+}
+
+.control-button:active {
+  transform: translateY(-1px);
 }
 
 .interval-controls {
   display: flex;
-  gap: 12px;
+  gap: 16px;
   align-items: center;
-  color: white;
-  font-size: 14px;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 600;
+  animation: fadeIn 0.6s ease-out 0.3s backwards;
+}
+
+.interval-controls label {
+  color: var(--text-secondary);
 }
 
 .interval-controls select {
-  padding: 8px 12px;
-  border: none;
-  border-radius: 4px;
-  background: #333;
-  color: white;
+  padding: 12px 20px;
+  border: 1px solid var(--dark-border);
+  border-radius: var(--radius-md);
+  background: rgba(26, 26, 46, 0.8);
+  color: var(--text-primary);
   cursor: pointer;
   font-size: 14px;
+  font-weight: 600;
+  transition: all var(--transition-base);
+  outline: none;
+}
+
+.interval-controls select:hover {
+  border-color: var(--primary-color);
+  background: rgba(26, 26, 46, 0.95);
+}
+
+.interval-controls select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
 }
 
 .interval-controls select option {
-  background: #1a1a1a;
-  color: white;
+  background: var(--dark-surface);
+  color: var(--text-primary);
+  padding: 8px;
 }
 
 .refresh-button {
-  padding: 10px 20px;
-  background: #667eea;
+  padding: 12px 28px;
+  background: linear-gradient(135deg, var(--primary-gradient-start) 0%, var(--primary-gradient-end) 100%);
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   cursor: pointer;
-  font-size: 14px;
-  font-weight: 500;
-  transition: background 0.3s ease;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all var(--transition-base);
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+  position: relative;
+  overflow: hidden;
+  animation: fadeIn 0.6s ease-out 0.4s backwards;
+}
+
+.refresh-button::before {
+  content: '🔄';
+  margin-right: 8px;
+  font-size: 16px;
+  display: inline-block;
+  transition: transform var(--transition-base);
+}
+
+.refresh-button:hover::before {
+  transform: rotate(180deg);
+}
+
+.refresh-button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.5s, height 0.5s;
+}
+
+.refresh-button:hover::after {
+  width: 300px;
+  height: 300px;
 }
 
 .refresh-button:hover {
-  background: #5568d3;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(99, 102, 241, 0.5);
+}
+
+.refresh-button:active {
+  transform: translateY(0);
 }
 
 @media (max-width: 768px) {
   .frame-header {
     flex-direction: column;
-    gap: 12px;
+    gap: 16px;
+    padding: 20px 24px;
+  }
+
+  .back-button {
+    align-self: flex-start;
+    padding: 10px 20px;
+    font-size: 14px;
   }
 
   .folder-title {
-    font-size: 18px;
+    font-size: 20px;
+  }
+
+  .image-counter {
+    font-size: 13px;
+    padding: 6px 12px;
+  }
+
+  .frame-content {
+    padding: 20px 16px;
+  }
+
+  .image-display {
+    max-height: calc(100vh - 240px);
+  }
+
+  .image-info {
+    font-size: 13px;
+    padding: 10px 16px;
+    margin-top: 16px;
   }
 
   .frame-controls {
     flex-direction: column;
-    gap: 12px;
+    gap: 16px;
+    padding: 20px 24px;
   }
 
   .playback-controls {
@@ -188,8 +385,41 @@
     justify-content: center;
   }
 
+  .control-button {
+    min-width: 52px;
+    min-height: 52px;
+    font-size: 18px;
+  }
+
   .interval-controls {
     width: 100%;
     justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .interval-controls select {
+    flex: 1;
+    min-width: 150px;
+  }
+
+  .refresh-button {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .folder-title {
+    font-size: 18px;
+  }
+
+  .folder-title::before {
+    font-size: 24px;
+  }
+
+  .control-button {
+    min-width: 48px;
+    min-height: 48px;
+    font-size: 16px;
   }
 }

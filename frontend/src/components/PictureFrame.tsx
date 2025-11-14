@@ -97,7 +97,7 @@ export default function PictureFrame({ folder, onBack }: PictureFrameProps) {
     <div className="picture-frame">
       <div className="frame-header">
         <button className="back-button" onClick={onBack}>
-          ← Back
+          Back
         </button>
         <h1 className="folder-title">{folder.name}</h1>
         <div className="image-counter">
@@ -126,13 +126,13 @@ export default function PictureFrame({ folder, onBack }: PictureFrameProps) {
         <div className="frame-controls">
           <div className="playback-controls">
             <button className="control-button" onClick={handlePrevious} title="Previous">
-              ⬅️
+              ◀
             </button>
             <button className="control-button" onClick={togglePlayPause} title={isPlaying ? 'Pause' : 'Play'}>
-              {isPlaying ? '⏸️' : '▶️'}
+              {isPlaying ? '⏸' : '▶'}
             </button>
             <button className="control-button" onClick={handleNext} title="Next">
-              ➡️
+              ▶
             </button>
           </div>
 
